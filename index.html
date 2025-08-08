@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CEB Employee Directory</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+    body {
+        transition: all 0.5s ease-in-out;
+    }
+
+    button {
+    position: relative;
+    overflow: hidden;
+}
+
+button::after {
+    content: "";
+    background: #fff;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 0%;
+    height: 100%;
+    transition: width 0.3s ease;
+    opacity: 0.2;
+}
+
+button:hover::after {
+    width: 100%;
+}
+
+
+        </style>
+
+</head>
+<body>
+    <h1>CEB Employee Directory</h1>
+
+    <div class="controls">
+        <input type="text" id="search" placeholder="Search by Name or Department">
+        <select id="locationFilter">
+            <option value="">All Locations</option>
+            <option value="Colombo">Colombo</option>
+            <option value="Kandy">Kandy</option>
+            <option value="Galle">Galle</option>
+        </select>
+        <button onclick="loadEmployees()">Search</button>
+    </div>
+
+
+<div id="alert" style="text-align:center; color:green; font-weight:bold;"></div>
+
+
+    <table id="employeeTable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Designation</th>
+                <th>Contact</th>
+                <th>Department</th>
+                <th>Office</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <h3>Add New Employee</h3>
+    <form id="addForm">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="text" name="designation" placeholder="Designation" required>
+        <input type="text" name="contact" placeholder="Contact" required>
+        <input type="text" name="department" placeholder="Department" required>
+        <input type="text" name="office_location" placeholder="Office Location" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <!-- Edit Modal -->
+<div id="editModal" class="modal" style="display:none;">
+  <div class="modal-content">
+    <h3>Edit Employee</h3>
+    <form id="editForm">
+      <input type="hidden" name="id" id="editId">
+      <input type="text" name="name" id="editName" placeholder="Name" required>
+      <input type="text" name="designation" id="editDesignation" placeholder="Designation" required>
+      <input type="text" name="contact" id="editContact" placeholder="Contact" required>
+      <input type="text" name="department" id="editDepartment" placeholder="Department" required>
+      <input type="text" name="office_location" id="editLocation" placeholder="Office Location" required>
+      <button type="submit">Update</button>
+      <button type="button" onclick="closeEdit()">Cancel</button>
+    </form>
+  </div>
+</div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
